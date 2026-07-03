@@ -1,80 +1,214 @@
-Parkinson's Disease Detection System 🧠
-This repository contains a full-stack Machine Learning application designed to predict the likelihood of Parkinson's Disease based on vocal biomarkers. The system uses a K-Nearest Neighbors (KNN) classifier (optimized via GridSearchCV) and provides a modern, responsive web interface for real-time analysis.
+# Parkinson's Disease Detection System
 
-🚀 Features
-Machine Learning & Backend
-Multi-Model Training: Supports training and evaluation of 6 different algorithms: Logistic Regression, Decision Tree, Naive Bayes, KNN, SVM, and Random Forest.
+A full-stack Machine Learning web application that predicts the likelihood of Parkinson's Disease using vocal biomarkers. The application integrates multiple machine learning models with a Flask-based REST API and a responsive web interface for real-time predictions.
 
-Automated Data Pipeline: Automatically downloads the Parkinson's dataset from the UCI Machine Learning Repository upon initialization.
+---
 
-Hyperparameter Optimization: Uses GridSearchCV with 5-fold cross-validation to optimize the final KNN model.
+## Overview
 
-Advanced Preprocessing: Implements StandardScaler normalization and handles feature scaling to ensure high prediction accuracy.
+This project analyzes voice-based biomedical features to determine whether a person is likely to have Parkinson's Disease. It provides an end-to-end workflow including data preprocessing, model training, hyperparameter optimization, and real-time prediction through an intuitive web application.
 
-RESTful API: A Flask-based backend provides endpoints for training, model selection, and real-time predictions.
+---
 
-Frontend & User Experience
-Modern UI: A clean "glassmorphism" design with smooth 0.3s transitions and responsive layouts for desktop and mobile.
+## Key Features
 
-Persistent Dark Mode: Includes a toggleable dark/light theme that saves user preferences to localStorage.
+### Machine Learning
 
-Sample Data Loading: Instant "One-Click" buttons to load pre-defined Healthy or Parkinson's samples for testing.
+- Trains and evaluates multiple classification algorithms:
+  - Logistic Regression
+  - Decision Tree
+  - Naive Bayes
+  - K-Nearest Neighbors (KNN)
+  - Support Vector Machine (SVM)
+  - Random Forest
+- Automatically downloads the Parkinson's dataset from the UCI Machine Learning Repository.
+- Performs feature normalization using **StandardScaler**.
+- Optimizes the KNN model using **GridSearchCV** with 5-fold cross-validation.
+- Saves trained models for faster future execution.
 
-File Upload Support: Allows users to upload their own data via .csv, .json, or .txt formats.
+### Backend
 
-Visual Analytics: Real-time probability bars and confidence metrics for every prediction.
+- Flask-based REST API for model training and prediction.
+- Supports dynamic model selection.
+- Provides real-time prediction with confidence scores.
+- Loads previously trained models to reduce startup time.
 
-📊 Model Details
-The system analyzes 22 vocal biomarkers, including:
+### Frontend
 
-Frequency Measures: Average, maximum, and minimum vocal fundamental frequencies.
+- Responsive and modern user interface.
+- Dark and light mode with persistent user preference.
+- Sample data loading for quick testing.
+- File upload support for CSV, JSON, and TXT files.
+- Displays prediction probabilities and confidence metrics.
 
-Jitter & Shimmer: Variations in frequency and amplitude.
+---
 
-Noise Measures: Noise-to-harmonics (NHR) and Harmonics-to-noise (HNR) ratios.
+## Technologies Used
 
-Nonlinear Measures: RPDE, DFA, Spread1, Spread2, D2, and PPE.
+### Programming Languages
+- Python
+- HTML
+- CSS
+- JavaScript
 
-Performance Metrics:
+### Frameworks & Libraries
+- Flask
+- Scikit-learn
+- Pandas
+- NumPy
+- Requests
 
-Accuracy: ~85-90%.
+### Machine Learning Techniques
+- StandardScaler
+- GridSearchCV
+- Cross Validation
+- Classification Algorithms
 
-Optimized KNN Parameters: n_neighbors: 11, weights: 'distance', metric: 'manhattan'.
+---
 
-🛠️ Installation & Setup
-1. Prerequisites
-Ensure you have Python 3.8+ installed.
+## Model Information
 
-2. Environment Setup
-Bash
-# Create and activate virtual environment
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-3. Install Dependencies
-Bash
-pip install pandas numpy scikit-learn flask requests pickle-mixin
-4. Running the Application
-Bash
-python app.py
-The first run will automatically download the dataset and train the models (~1-2 minutes). Subsequent runs will load the saved model instantly.
+### Input Features
 
-📁 Project Structure
-Plaintext
+The model analyzes **22 vocal biomarkers**, including:
+
+- Fundamental frequency measures
+- Jitter metrics
+- Shimmer metrics
+- Noise-to-Harmonics Ratio (NHR)
+- Harmonics-to-Noise Ratio (HNR)
+- RPDE
+- DFA
+- Spread1
+- Spread2
+- D2
+- PPE
+
+### Best Performing Model
+
+| Parameter | Value |
+|-----------|-------|
+| Algorithm | K-Nearest Neighbors (KNN) |
+| Accuracy | Approximately 85–90% |
+| n_neighbors | 11 |
+| weights | distance |
+| metric | manhattan |
+
+---
+
+## Project Structure
+
+```text
 parkinsons-detection/
-├── app.py                 # Flask server & ML Logic
-├── requirements.txt       # Project dependencies
-├── AI_MODEL_INFO.md       # Technical model documentation
-├── SetupInstructions.md   # Detailed setup guide
+│
+├── app.py                     # Flask application and ML pipeline
+├── requirements.txt           # Project dependencies
+├── AI_MODEL_INFO.md           # Technical documentation
+├── SetupInstructions.md       # Setup guide
+├── parkinsons_models.pkl      # Saved trained models
+│
 ├── templates/
-│   └── index.html         # Frontend Interface
-└── parkinsons_models.pkl  # Serialized trained models
-📋 Usage
-Open your browser to http://localhost:5000.
+│   └── index.html             # Frontend interface
+│
+└── README.md
+```
 
-Select the models you wish to evaluate from the Model Selection panel and click Train.
+---
 
-Load sample data or upload a file containing voice features.
+## Installation
 
-Select your preferred trained model and click Predict to see the results.
+### 1. Clone the Repository
 
-Data Source: UCI Machine Learning Repository - Parkinson's Dataset.
+```bash
+git clone <repository-url>
+cd parkinsons-detection
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+**Windows**
+
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS**
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Running the Application
+
+Start the Flask server:
+
+```bash
+python app.py
+```
+
+During the first execution, the application will:
+
+- Download the dataset
+- Train all machine learning models
+- Optimize the KNN classifier
+- Save the trained models
+
+Subsequent runs will load the saved models automatically for faster startup.
+
+Open your browser and navigate to:
+
+```
+http://localhost:5000
+```
+
+---
+
+## Usage
+
+1. Launch the application.
+2. Select one or more machine learning models for training.
+3. Train the selected models.
+4. Load sample data or upload your own dataset.
+5. Choose a trained model.
+6. Generate predictions and review confidence scores.
+
+---
+
+## Dataset
+
+**Source:** UCI Machine Learning Repository
+
+**Dataset:** Parkinson's Disease Dataset
+
+The application automatically downloads the dataset during the initial setup.
+
+---
+
+## Future Enhancements
+
+- Deep Learning model integration
+- Explainable AI (SHAP/LIME) visualizations
+- User authentication
+- Cloud deployment using Docker and AWS
+- Model performance dashboard
+- Batch prediction support
+
+---
+
+## License
+
+This project is intended for research purposes.
